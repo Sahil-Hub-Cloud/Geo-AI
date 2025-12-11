@@ -1,0 +1,46 @@
+# Data Preparation Pipeline Configuration
+
+# Input directories
+orthophoto_dir: "./orthophotos"      # Directory containing orthophoto GeoTIFFs
+shapefile_dir: "./shapefiles"        # Directory containing shapefiles (optional)
+
+# Output configuration
+output_dir: "./data/tiles"           # Output directory for generated tiles
+tile_size: 256                       # Tile size (256 or 512)
+stride: 128                          # Stride for tiling (overlap control)
+augment: false                       # Apply data augmentation
+
+# Train/validation split
+validation_split: 0.2                # Fraction of data for validation
+random_seed: 42                      # Random seed for reproducible splits
+
+# Mask generation
+use_shapefile_masks: true            # Prefer shapefile-based masks over NDWI
+ndwi_threshold: 0.0                  # NDWI threshold for water detection
+water_class_ratio: 0.1               # Minimum water ratio for tile classification
+
+# Data augmentation (when augment: true)
+augmentations:
+  horizontal_flip: true
+  vertical_flip: true
+  random_rotation: true
+  brightness_contrast: true
+  hue_saturation_value: true
+  gaussian_noise: true
+  gaussian_blur: true
+
+# Logging
+log_level: "INFO"                    # Logging level
+save_stats: true                     # Save processing statistics
+stats_file: "processing_stats.json"  # Statistics output file
+
+# Performance
+num_workers: 4                       # Number of worker processes
+chunk_size: 100                      # Process files in chunks
+memory_limit_gb: 8                   # Memory usage limit
+
+# Quality control
+skip_empty_tiles: true               # Skip tiles with no valid data
+skip_low_variance_tiles: true        # Skip tiles with low variance
+min_tile_value: 0                    # Minimum pixel value threshold
+max_tile_value: 255                  # Maximum pixel value threshold
